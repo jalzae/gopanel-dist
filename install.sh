@@ -275,10 +275,11 @@ LimitNOFILE=8192
 [Install]
 WantedBy=multi-user.target
 UNIT
-    $SUDO systemctl daemon-reload
-    $SUDO systemctl enable --now gopanel
+    $SUDO systemctl daemon-reload 2>/dev/null || true
+    $SUDO systemctl enable --now gopanel 2>/dev/null || \
+      warn "systemctl failed — start manually: sudo systemctl enable --now gopanel"
     sleep 1
-    systemctl is-active gopanel >/dev/null && log "service is running" || warn "service did not start — check: journalctl -u gopanel -n 30"
+    systemctl is-active gopanel >/dev/null 2>&1 && log "service is running" || warn "service did not start — check: journalctl -u gopanel -n 30"
   fi
 else
   NO_SYSTEMD=1
