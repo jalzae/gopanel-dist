@@ -18,7 +18,20 @@ This public repo carries the **installer + release binaries**. The application s
 | Network | outbound access to your distro mirror and `github.com`; port `8888` free |
 | Arch | x86_64 (amd64) or aarch64 (arm64) |
 
-### 2. Install (one command)
+### 2. Install
+
+**Debian / Ubuntu — package install (recommended).** The `.deb` carries the panel binary, the systemd unit, and declares every core dependency — apt pulls them all in one transaction:
+
+```bash
+curl -fsSL -o gopanel.deb https://github.com/jalzae/gopanel-dist/releases/latest/download/gopanel_0.1.4_amd64.deb   # arm64: gopanel_0.1.4_arm64.deb
+apt install -y ./gopanel.deb
+# panel is running at http://SERVER_IP:8888 — set the admin password:
+gopanel user create admin -password 'YourSecret123'
+```
+
+`Depends:` covers git, curl, openssl, gzip, ca-certificates, nginx, podman, cron — installed automatically. `Suggests:` lists certbot, ufw, kubectl.
+
+**Any distro — one command installer** (installs deps via your package manager, downloads the binary, creates the systemd service, prints Webmin-style credentials):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/jalzae/gopanel-dist/master/install.sh | bash -s -- --password 'YourSecret123'
