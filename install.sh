@@ -94,8 +94,8 @@ if [ "$OS" != "Linux" ] && [ "$UNINSTALL" != 1 ] && [ -z "$BIN_FILE" ] && [ "$DR
 fi
 
 PM=""
-PKG="()"
-if [ -r /etc/os-release ]; then . /etc/os-release; fi
+# NOTE: do NOT `source /etc/os-release` — it exports VERSION, NAME etc. and
+# would clobber the --version release variable used in the download URL.
 if command -v apt-get >/dev/null 2>&1; then PM="apt"
 elif command -v dnf >/dev/null 2>&1; then PM="dnf"
 elif command -v yum >/dev/null 2>&1; then PM="yum"
