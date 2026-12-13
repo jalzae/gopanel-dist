@@ -253,7 +253,9 @@ fi
 
 # ── 4. systemd service ───────────────────────────────────────────────
 UNIT="/etc/systemd/system/gopanel.service"
-if [ "$NO_SYSTEMD" != 1 ] && command -v systemctl >/dev/null 2>&1; then
+# systemctl existing isn't enough — LXC/containers ship the binary without a
+# running bus; /run/systemd/system is the "systemd is actually PID 1" check
+if [ "$NO_SYSTEMD" != 1 ] && command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
   log "creating systemd service (bind $BIND:$PORT)"
   if [ "$DRY_RUN" = 1 ]; then
     log "[dry-run] write $UNIT: ExecStart=$INSTALL_DIR/gopanel serve -bind $BIND -port $PORT -data-dir $DATA_DIR"
